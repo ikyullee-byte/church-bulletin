@@ -123,6 +123,59 @@ h1,h2,h3,.no,.top,.band div,.go,.btn,.stamp,.ticket .k,.ticket .code,.dept .tag,
 h2{line-height:1.25}
 .rows li small,.dept p,.dept li,details p,.big p,.end p,.ticket p{font-weight:400}
 
+
+/* ===== 비비드 레이아웃 ===== */
+:root{--blue:#2b59ff;--pink:#ff8fc8;--mint:#6fe3a0;--yel:#ffd23f;--rd:#ff3d2e}
+.hero.yel{background:var(--yel);padding-bottom:0}
+.hero.yel .big h1 .ln:nth-child(2)>span{color:var(--rd)}
+.hero.yel .sticker circle:first-of-type{fill:var(--blue)}
+.hero.yel .sticker text{fill:#fff}
+.hero.yel .sticker circle:last-of-type{fill:var(--yel)}
+.band{background:var(--rd);color:#fff;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);position:relative;z-index:2}
+.band b{color:var(--yel)}
+
+.blk{position:relative;border-radius:38px 38px 0 0;margin-top:-34px;padding:76px 0 90px;border-top:2px solid var(--ink)}
+.blue{background:var(--blue);color:#fff;--line:#fff;--red:var(--yel)}
+.blue .rows li:hover{background:var(--yel);color:var(--ink)}
+.pink{background:var(--pink);--red:var(--ink)}
+.pink .rows li:hover{background:#fff}
+.mint{background:var(--mint);--red:var(--ink)}
+.redbg{background:var(--rd);color:#fff;--line:#fff}
+.redbg .no{color:var(--yel)}
+.cream{background:var(--paper)}
+.blue2{background:var(--blue);color:#fff;margin-bottom:0;padding:90px 0 40px;--red:var(--yel)}
+.blue2 h2 em{color:var(--yel)}
+
+/* 말씀 띠는 앞 블록 위로 */
+.verse{margin-top:-34px;border-radius:38px 38px 0 0;padding:84px 0 90px;position:relative;z-index:1}
+.verse::before{content:"";position:absolute;left:-40px;top:30px;width:90px;height:90px;border-radius:50%;background:var(--yel);animation:float 6s ease-in-out infinite reverse}
+.verse::after{background:var(--pink)}
+section#dept{margin-top:-34px}
+
+/* 부서 카드 색 */
+.dept{background:#fff;box-shadow:7px 7px 0 var(--ink)}
+.dept:nth-of-type(odd){transform:rotate(-1.2deg)}
+.dept:nth-of-type(even){margin-left:14px;box-shadow:7px 7px 0 var(--ink);transform:rotate(1.2deg)}
+.dept:nth-of-type(even):hover,.dept:hover{box-shadow:11px 11px 0 var(--ink)}
+.dept:nth-of-type(odd) .tag{background:var(--yel)}
+.dept:nth-of-type(even) .tag{background:var(--pink)}
+.dept li::before{background:var(--blue)}
+
+/* 쿠폰 */
+.ticket{border-color:var(--ink);color:var(--ink);box-shadow:8px 8px 0 var(--ink);transform:rotate(-1.5deg)}
+.ticket::before,.ticket::after{background:var(--rd)}
+.ticket.used{background:#e8cfc9}
+
+/* FAQ */
+.cream summary::after{color:var(--blue)}
+details:nth-of-type(odd){background:rgba(255,210,63,.35)}
+details{padding:18px 14px;border-radius:0}
+
+/* 목록 번호 칩 */
+.blue .rows li em,.pink .rows li em{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--yel);color:var(--ink);min-width:0;flex:none;font-size:.95rem}
+.pink .rows li em{background:#fff}
+.verse+.blk,.blk+.verse{margin-top:-34px}
+
 /* 스크롤 등장 */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -138,7 +191,7 @@ h2{line-height:1.25}
 </head>
 <body>
 
-<header class="hero">
+<header class="hero yel">
  <div class="wrap" style="width:100%">
   <div class="top"><span>원종제일교회</span><span>청소년부 초대장</span></div>
  </div>
@@ -156,7 +209,7 @@ h2{line-height:1.25}
  <div class="band" aria-hidden="true"><div><span>쉬어가도 돼</span><b>/</b><span>말 안 해도 돼</span><b>/</b><span>혼자 와도 돼</span><b>/</b><span>친구랑 와도 돼</span><b>/</b><span>쉬어가도 돼</span><b>/</b><span>말 안 해도 돼</span><b>/</b><span>혼자 와도 돼</span><b>/</b><span>친구랑 와도 돼</span><b>/</b></div></div>
 </header>
 
-<section id="why">
+<section id="why" class="blk blue">
  <div class="wrap">
   <span class="no rv">01</span>
   <h2 class="rv">요즘 이런 거<br>하나라도 있으면</h2>
@@ -170,7 +223,7 @@ h2{line-height:1.25}
  </div>
 </section>
 
-<section>
+<section class="blk pink">
  <div class="wrap">
   <span class="no rv">02</span>
   <h2 class="rv">여기선<br>이런 걸 해</h2>
@@ -190,7 +243,7 @@ h2{line-height:1.25}
  </div>
 </div>
 
-<section id="dept">
+<section id="dept" class="blk mint">
  <div class="wrap">
   <span class="no rv">03</span>
   <h2 class="rv">나한테 맞는<br>곳은?</h2>
@@ -209,7 +262,7 @@ h2{line-height:1.25}
  </div>
 </section>
 
-<section id="coupon">
+<section id="coupon" class="blk redbg">
  <div class="wrap">
   <span class="no rv">04</span>
   <h2 class="rv">오면 음료<br>한 잔 쏜다</h2>
@@ -229,7 +282,7 @@ h2{line-height:1.25}
  </div>
 </section>
 
-<section>
+<section class="blk cream">
  <div class="wrap">
   <span class="no rv">05</span>
   <h2 class="rv">처음 오는 친구들이<br>많이 묻는 것</h2>
@@ -242,7 +295,7 @@ h2{line-height:1.25}
  </div>
 </section>
 
-<div class="end">
+<div class="end blk blue2">
  <div class="wrap">
   <h2 class="rv">이번 주,<br><em>와볼래?</em></h2>
   <p class="rv">소개해준 친구나 선생님께 “갈게” 한마디면 끝.<br>시간과 장소는 그분이 알려줄 거야.</p>

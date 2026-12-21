@@ -56,6 +56,13 @@ footer{text-align:center;color:var(--mute);font-size:.82rem;padding:34px 0 50px}
 .coupon button:disabled{opacity:.45}
 .coupon.used{filter:grayscale(1);opacity:.7}
 #cpBox{display:none}
+
+.dept{display:grid;gap:14px}
+.dept .card{margin:0;position:relative;overflow:hidden}
+.dept .badge{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:99px;margin-bottom:10px;color:#111}
+.dept .b1{background:var(--c)}.dept .b2{background:var(--b)}
+.dept ul{list-style:none;margin-top:12px;color:#cbd5e1;font-size:.95rem}
+.dept li{padding:3px 0}.dept li::before{content:"✔ ";color:var(--a)}
 .fade{opacity:0;transform:translateY(24px);transition:.7s}
 .fade.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}.scroll{animation:none}}
@@ -115,6 +122,27 @@ footer{text-align:center;color:var(--mute);font-size:.82rem;padding:34px 0 50px}
   <details><summary>억지로 뭘 시키진 않아?</summary><p>안 시켜. 따라 하기 싫으면 구경만 해도 돼. 네 속도대로 있으면 돼.</p></details>
   <details><summary>혼자 가기 좀 어색한데…</summary><p>친구랑 같이 와도 좋고, 혼자 와도 형·누나·친구들이 먼저 말 걸어줄게.</p></details>
   <details><summary>돈 내야 해?</summary><p>전혀. 그냥 와.</p></details>
+ </div>
+</section>
+
+<section id="dept">
+ <div class="wrap fade">
+  <h2>나한테 맞는 곳은?</h2>
+  <p class="lead">학년에 맞게 모여. 편한 곳으로 오면 돼.</p>
+  <div class="dept">
+   <div class="card">
+    <span class="badge b1">교회학교</span>
+    <h3>🧸 어린이 · 초등부</h3>
+    <p>동생이나 조카가 있다면 함께 데려와도 좋아. 눈높이에 맞는 이야기와 놀이로 즐겁게 하나님을 만나는 시간이야.</p>
+    <ul><li>이야기와 찬양이 있는 예배</li><li>게임·만들기 같은 활동</li><li>친구들과 함께하는 간식 시간</li></ul>
+   </div>
+   <div class="card">
+    <span class="badge b2">중고등부</span>
+    <h3>🎧 중등 · 고등부</h3>
+    <p>사춘기, 진로, 관계, 입시… 쉽게 말 못 하는 고민을 같이 나누는 또래 공동체야. 가볍게 와서 편하게 있다 가도 돼.</p>
+    <ul><li>청소년 눈높이 예배와 말씀</li><li>소그룹 나눔과 친교</li><li>수련회·문화 행사</li></ul>
+   </div>
+  </div>
  </div>
 </section>
 

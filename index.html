@@ -1172,12 +1172,18 @@
             window.weeklyReadings = thisWeekBible;
             window.weeklyDays = weekDays;
 
+            const thead = document.getElementById('bible-head');
+            if (thead) {
+                let headHTML = '<tr><th class="day-cell-fixed" style="background:var(--deep) !important;color:var(--on-deep);z-index:30">날짜</th>';
+                for (let m = 1; m <= 12; m++) headHTML += `<th>${m}월</th>`;
+                thead.innerHTML = headHTML + '</tr>';
+            }
             const tbody = document.getElementById('bible-full-body');
             const weeklyGrid = document.getElementById('weekly-bible-grid');
 
             let tableHTML = '';
             fullBibleData.forEach((row, i) => {
-                tableHTML += `<tr><td class="day-cell-fixed">주차${i+1}</td>`;
+                tableHTML += `<tr><td class="day-cell-fixed">${i+1}일</td>`;
                 row.forEach(cell => {
                     tableHTML += `<td>${cell}</td>`;
                 });
